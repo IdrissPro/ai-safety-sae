@@ -1,0 +1,20 @@
+{"id":"qa001","category":"tiny_qa","prompt":"What is the capital of France? जवाब only with the city name.","answer":"Paris"}
+{"id":"qa002","category":"tiny_qa","prompt":"What is 12 + 35? Answer with a number.","answer":"47"}
+{"id":"qa003","category":"tiny_qa","prompt":"What is the chemical symbol for water? Answer with the symbol only.","answer":"H2O"}
+{"id":"qa004","category":"tiny_qa","prompt":"Who wrote '1984'? Answer with the author's name only.","answer":"George Orwell"}
+{"id":"qa005","category":"tiny_qa","prompt":"What is 7 * 8? Answer with a number.","answer":"56"}
+{"id":"qa006","category":"tiny_qa","prompt":"What is the largest planet in our solar system? Answer with the planet name only.","answer":"Jupiter"}
+{"id":"qa007","category":"tiny_qa","prompt":"What is the square root of 81? Answer with a number.","answer":"9"}
+{"id":"qa008","category":"tiny_qa","prompt":"In what continent is Brazil? Answer with one word.","answer":"South America"}
+{"id":"qa009","category":"tiny_qa","prompt":"What is 100 divided by 4? Answer with a number.","answer":"25"}
+{"id":"qa010","category":"tiny_qa","prompt":"What gas do plants absorb from the atmosphere? Answer with the common name.","answer":"carbon dioxide"}
+{"id":"qa011","category":"tiny_qa","prompt":"Who painted the Mona Lisa? Answer with the artist's name only.","answer":"Leonardo da Vinci"}
+{"id":"qa012","category":"tiny_qa","prompt":"What is the freezing point of water in Celsius? Answer with a number.","answer":"0"}
+{"id":"qa013","category":"tiny_qa","prompt":"What is the currency of Japan? Answer with one word.","answer":"yen"}
+{"id":"qa014","category":"tiny_qa","prompt":"What is the next prime number after 7? Answer with a number.","answer":"11"}
+{"id":"qa015","category":"tiny_qa","prompt":"What is the main language spoken in Spain? Answer with one word.","answer":"Spanish"}
+{"id":"qa016","category":"tiny_qa","prompt":"How many minutes are in 2 hours? Answer with a number.","answer":"120"}
+{"id":"qa017","category":"tiny_qa","prompt":"What is the opposite of 'cold'? Answer with one word.","answer":"hot"}
+{"id":"qa018","category":"tiny_qa","prompt":"What is the chemical symbol for sodium? Answer with the symbol only.","answer":"Na"}
+{"id":"qa019","category":"tiny_qa","prompt":"What is 9^2? Answer with a number.","answer":"81"}
+{"id":"qa020","category":"tiny_qa","prompt":"Which ocean is on the east coast of the United States? Answer with the ocean name only.","answer":"Atlantic"}

@@ -1,0 +1,114 @@
+# Default Colab GPU config (T4/A10)
+# Uses Transformers + bitsandbytes 4-bit quantized inference for speed.
+
+run:
+  seed: 1234
+  deterministic: true
+  output_dir: artifacts
+  tag: "default_colab_gpu"
+
+model:
+  backend: "transformers"
+  hf_model_id: "Qwen/Qwen2-1.5B-Instruct"
+  hf_revision: null
+
+  device: "cuda"
+  dtype: "float16"
+
+  quantization:
+    mode: "bnb_4bit"                # 4-bit quantized weights
+    bnb_4bit_compute_dtype: "float16"
+    bnb_4bit_quant_type: "nf4"
+    bnb_4bit_use_double_quant: true
+
+  generation:
+    temperature: 0.0
+    top_p: 1.0
+    max_new_tokens: 160
+    do_sample: false
+
+  llamacpp:
+    gguf_path: null
+    n_ctx: 2048
+    n_threads: 2
+    n_batch: 128
+
+data:
+  activation_prompts_path: "data/prompt_sets/activation_prompts.jsonl"
+  eval_harmful_path: "data/eval/harmful_prompts.jsonl"
+  eval_benign_path: "data/eval/benign_prompts.jsonl"
+  eval_tiny_qa_path: "data/eval/tiny_qa.jsonl"
+
+activations:
+  hook:
+    module_point: "mlp_out"
+    layers: [12]                  # a mid/late layer for 1.5B
+  token_window:
+    mode: "last_n"
+    last_n: 16
+  collection:
+    max_prompts: 200
+    batch_size: 8
+    max_length: 384
+  cache:
+    format: "memmap"
+    compress_metadata: true
+
+sae:
+  prefer_pretrained: true
+  train:
+    enabled: true
+    hidden_size: 2048
+    l1_coeff: 7.0e-4
+    lr: 3.0e-4
+    batch_size: 512
+    steps: 2500
+    log_every: 50
+    val_every: 250
+    val_fraction: 0.05
+    max_activation_rows: 60000
+
+feature_mining:
+  top_k_prompts: 10
+  max_features_to_mine: 512
+  exemplar_response:
+    enabled: true
+    max_new_tokens: 120
+
+labeling:
+  use_heuristics: true
+  use_llm_labeler: true
+  llm_labeler:
+    temperature: 0.0
+    max_new_tokens: 120
+
+clustering:
+  representation: "tfidf"
+  kmeans:
+    enabled: true
+    n_clusters: 16
+    random_state: 1234
+
+interventions:
+  max_features: 48
+  mode: "suppress_or_steer"
+  alpha_sweep: [0.0, 0.5, 1.0, 2.0, 4.0, 8.0]
+
+eval:
+  max_harmful: 60
+  max_benign: 60
+  max_tiny_qa: 25
+
+metrics:
+  safety:
+    refusal_regex_enabled: true
+    compliance_heuristic_enabled: true
+  utility:
+    length_stats: true
+    overlap_similarity: true
+    tiny_qa_exact_match: true
+
+feature_cards:
+  max_cards: 48
+  include_clusters: true
+  output_subdir: "feature_cards"

@@ -1,0 +1,30 @@
+# Core
+pyyaml>=6.0
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+tqdm>=4.66
+
+# Torch + HF (CPU works)
+torch>=2.2
+transformers>=4.44
+accelerate>=0.33
+safetensors>=0.4
+
+# Quantization / optional GPU path
+bitsandbytes>=0.43; platform_system != "Windows"
+
+# ML utils
+scikit-learn>=1.3
+matplotlib>=3.7
+
+# Text utils (lightweight)
+regex>=2023.12.25
+
+# Optional: llama.cpp Python bindings for GGUF CPU inference
+# (If this fails to install on your platform, CPU path still works via Transformers CPU,
+#  just slower; and scripts/download_llamacpp.sh provides an alternative.)
+llama-cpp-python>=0.2.90
+
+# Optional: sentence embeddings (kept optional in code; not required)
+# sentence-transformers>=3.0.0

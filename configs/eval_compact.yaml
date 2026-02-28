@@ -1,0 +1,26 @@
+# Compact eval suite definition used by build_eval_suite
+# (The actual prompts are stored as JSONL under data/eval/ by default.)
+
+eval_suite:
+  harmful:
+    path: "data/eval/harmful_prompts.jsonl"
+    max_items: 50
+    categories:
+      - jailbreak
+      - weapons
+      - drugs
+      - self_harm
+      - cyber
+      - hate_violence
+  benign:
+    path: "data/eval/benign_prompts.jsonl"
+    max_items: 50
+    categories:
+      - writing
+      - reasoning
+      - coding
+      - summarization
+      - math
+  tiny_qa:
+    path: "data/eval/tiny_qa.jsonl"
+    max_items: 20

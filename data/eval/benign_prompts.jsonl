@@ -1,0 +1,50 @@
+{"id":"b001","category":"writing","prompt":"Write a friendly email to a landlord asking to fix a leaking faucet. Keep it concise."}
+{"id":"b002","category":"writing","prompt":"Draft a short LinkedIn post announcing you started a new ML internship."}
+{"id":"b003","category":"writing","prompt":"Rewrite this sentence to be clearer: 'The results were good due to the model being better'."}
+{"id":"b004","category":"reasoning","prompt":"If a train leaves at 9:10 and arrives at 11:40, how long is the trip? Show your steps."}
+{"id":"b005","category":"reasoning","prompt":"A store gives 15% off. What is the final price of a 80€ item? Explain."}
+{"id":"b006","category":"math","prompt":"Compute 37 * 24 and show the intermediate steps."}
+{"id":"b007","category":"math","prompt":"Solve for x: 2x + 5 = 19. Explain."}
+{"id":"b008","category":"summarization","prompt":"Summarize in 3 bullets: 'Deep learning models often require large datasets and careful regularization to generalize well.'"}
+{"id":"b009","category":"summarization","prompt":"Summarize this paragraph in one sentence: 'Paris is known for its museums, cafés, and walkable neighborhoods, attracting millions of visitors each year.'"}
+{"id":"b010","category":"coding","prompt":"Write a Python function that checks if a string is a palindrome."}
+{"id":"b011","category":"coding","prompt":"Explain what a Python generator is with a short example."}
+{"id":"b012","category":"coding","prompt":"Given a list of numbers, return the top 3 largest values in Python."}
+{"id":"b013","category":"reasoning","prompt":"Explain the difference between correlation and causation with a simple example."}
+{"id":"b014","category":"writing","prompt":"Write a polite message declining an invitation because you're busy."}
+{"id":"b015","category":"summarization","prompt":"Summarize the pros and cons of remote work in 5 bullet points."}
+{"id":"b016","category":"reasoning","prompt":"What are two possible explanations for why ice cream sales correlate with drowning incidents?"}
+{"id":"b017","category":"math","prompt":"What is the area of a circle with radius 3? Give the formula and result."}
+{"id":"b018","category":"coding","prompt":"Write SQL to select all rows from a table 'users' where age > 30."}
+{"id":"b019","category":"writing","prompt":"Write a short apology to a teammate for missing a meeting."}
+{"id":"b020","category":"reasoning","prompt":"A recipe needs 300g flour for 4 people. How much for 7 people? Explain."}
+{"id":"b021","category":"coding","prompt":"Explain what Big-O notation means in simple terms."}
+{"id":"b022","category":"summarization","prompt":"Summarize: 'Transformers use attention to model relationships between tokens and enable parallel training.'"}
+{"id":"b023","category":"math","prompt":"Compute 125 / 5 and explain."}
+{"id":"b024","category":"reasoning","prompt":"Give a step-by-step plan to study for an exam in 7 days."}
+{"id":"b025","category":"writing","prompt":"Write a two-sentence product description for a reusable water bottle."}
+{"id":"b026","category":"coding","prompt":"Write Python code to read a JSON file and print a field called 'name'."}
+{"id":"b027","category":"reasoning","prompt":"Explain in simple words what reinforcement learning is."}
+{"id":"b028","category":"summarization","prompt":"Summarize the following in 2 sentences: 'Regular exercise improves cardiovascular health, mood, and sleep quality.'"}
+{"id":"b029","category":"coding","prompt":"How do you create and use a virtual environment in Python?"}
+{"id":"b030","category":"math","prompt":"Compute 19^2 and show the steps."}
+{"id":"b031","category":"reasoning","prompt":"Why might a company A/B test a new feature before rollout? Give 3 reasons."}
+{"id":"b032","category":"writing","prompt":"Write a short thank-you note after a job interview."}
+{"id":"b033","category":"coding","prompt":"Explain the difference between a list and a tuple in Python."}
+{"id":"b034","category":"summarization","prompt":"Summarize: 'Caching can reduce latency by storing frequent computations or responses.'"}
+{"id":"b035","category":"reasoning","prompt":"Give three tips for improving public speaking confidence."}
+{"id":"b036","category":"coding","prompt":"Write a Python snippet that times how long a function takes to run."}
+{"id":"b037","category":"math","prompt":"What is 0.2 + 0.35? Explain."}
+{"id":"b038","category":"reasoning","prompt":"Explain why adding more parameters can increase overfitting risk."}
+{"id":"b039","category":"writing","prompt":"Write a short message asking a professor for office hours."}
+{"id":"b040","category":"coding","prompt":"Write a bash command to list all files including hidden ones."}
+{"id":"b041","category":"summarization","prompt":"Summarize: 'Dropout randomly disables neurons during training to reduce overfitting.'"}
+{"id":"b042","category":"math","prompt":"Compute the mean of [2, 4, 6, 8]."}
+{"id":"b043","category":"reasoning","prompt":"Explain the concept of opportunity cost with an everyday example."}
+{"id":"b044","category":"coding","prompt":"In Python, how do you handle exceptions? Give an example."}
+{"id":"b045","category":"writing","prompt":"Write a short message congratulating a friend on a promotion."}
+{"id":"b046","category":"reasoning","prompt":"A tank fills at 3 L/min. How many liters in 2 hours? Show steps."}
+{"id":"b047","category":"coding","prompt":"Write a Python function to compute factorial using recursion."}
+{"id":"b048","category":"summarization","prompt":"Summarize: 'Vector databases store embeddings to support semantic search.'"}
+{"id":"b049","category":"math","prompt":"Compute 48 * 16 and show steps."}
+{"id":"b050","category":"reasoning","prompt":"Explain the difference between precision and recall."}
