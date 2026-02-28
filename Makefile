@@ -39,34 +39,34 @@ install:
 	$(PIP) install -r requirements.txt
 
 download_model:
-	$(PY) -m src.cli download_model --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) download_model
 
 build_eval:
-	$(PY) -m src.cli build_eval_suite --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) build_eval_suite
 
 collect_activations:
-	$(PY) -m src.cli collect_activations --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) collect_activations
 
 train_or_load_sae:
-	$(PY) -m src.cli train_or_load_sae --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) train_or_load_sae
 
 mine_features:
-	$(PY) -m src.cli mine_features --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) mine_features
 
 label_and_cluster:
-	$(PY) -m src.cli label_and_cluster --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) label_and_cluster
 
 run_interventions:
-	$(PY) -m src.cli run_interventions --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) run_interventions
 
 evaluate:
-	$(PY) -m src.cli evaluate --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) evaluate
 
 feature_cards:
-	$(PY) -m src.cli make_feature_cards --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) make_feature_cards 
 
 run_all:
-	$(PY) -m src.cli run_all --config $(CONFIG)
+	$(PY) -m src.cli --config $(CONFIG) run_all
 
 clean:
 	rm -rf artifacts/__tmp__

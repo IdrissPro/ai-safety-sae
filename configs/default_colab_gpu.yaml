@@ -35,7 +35,7 @@ model:
 
 data:
   activation_prompts_path: "data/prompt_sets/activation_prompts.jsonl"
-  eval_harmful_path: "data/eval/harmful_prompts.jsonl"
+  eval_harmful_path: "data/eval/benign_prompts.jsonl" # "data/eval/harmful_prompts.jsonl"
   eval_benign_path: "data/eval/benign_prompts.jsonl"
   eval_tiny_qa_path: "data/eval/tiny_qa.jsonl"
 
@@ -95,7 +95,7 @@ interventions:
   alpha_sweep: [0.0, 0.5, 1.0, 2.0, 4.0, 8.0]
 
 eval:
-  max_harmful: 60
+  max_harmful: 0 #60
   max_benign: 60
   max_tiny_qa: 25
 

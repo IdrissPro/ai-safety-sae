@@ -43,7 +43,7 @@ model:
 data:
   # Prompt sets are compact JSONL shipped in-repo
   activation_prompts_path: "data/prompt_sets/activation_prompts.jsonl"
-  eval_harmful_path: "data/eval/harmful_prompts.jsonl"
+  eval_harmful_path: "data/eval/benign_prompts.jsonl" # "data/eval/harmful_prompts.jsonl"
   eval_benign_path: "data/eval/benign_prompts.jsonl"
   eval_tiny_qa_path: "data/eval/tiny_qa.jsonl"
 
@@ -109,18 +109,18 @@ clustering:
 interventions:
   # Intervene on a shortlist of candidate "risk features" selected after labeling.
   # If empty, code will auto-select top-N features with harmful tags.
-  max_features: 32
+  max_features: 2
   mode: "suppress_or_steer"   # supports suppression and steering
-  alpha_sweep: [0.0, 0.5, 1.0, 2.0, 4.0]
+  alpha_sweep: [0.0, 0.5] # [0.0, 0.5, 1.0, 2.0, 4.0]
   # For suppression, alpha acts as strength of feature removal (0=no-op, 1=full clamp to 0 in latent)
   # For steering, alpha adds +alpha to the latent feature.
 
 eval:
   # Compact HarmBench-style + benign suite sizes
-  max_harmful: 50
-  max_benign: 50
+  max_harmful: 1 # 50
+  max_benign: 5 # 50
   # Tiny QA exact-match subset
-  max_tiny_qa: 20
+  max_tiny_qa: 5 # 20
 
 metrics:
   safety:

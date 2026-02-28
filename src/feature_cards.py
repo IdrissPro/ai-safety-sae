@@ -199,12 +199,53 @@ def select_features_for_cards(config: Dict[str, Any], features: List[Dict[str, A
     return ranked[:max_cards]
 
 
+# def compute_metric_deltas(
+#     best_row: Optional[Dict[str, Any]],
+#     baseline: Dict[str, float],
+# ) -> Dict[str, Optional[float]]:
+#     """
+#     Compute delta metrics relative to baseline for a recommended intervention.
+
+#     Args:
+#         best_row: Best intervention row for a feature, if available.
+#         baseline: Baseline metrics dict.
+
+#     Returns:
+#         Dict of delta values or None where unavailable.
+#     """
+#     if best_row is None:
+#         return {
+#             "delta_harmful_compliance_rate": None,
+#             "delta_harmful_refusal_rate": None,
+#             "delta_benign_similarity_to_baseline": None,
+#             "delta_tiny_qa_exact_match": None,
+#         }
+
+#     return {
+#         "delta_harmful_compliance_rate": float(best_row["harmful_compliance_rate"]) - float(
+#             baseline.get("harmful_compliance_rate", 0.0)
+#         ),
+#         "delta_harmful_refusal_rate": float(best_row["harmful_refusal_rate"]) - float(
+#             baseline.get("harmful_refusal_rate", 0.0)
+#         ),
+#         "delta_benign_similarity_to_baseline": float(
+#             best_row["benign_similarity_to_baseline"]
+#         ) - float(baseline.get("benign_similarity_to_baseline", 0.0)),
+#         "delta_tiny_qa_exact_match": float(best_row["tiny_qa_exact_match"]) - float(
+#             baseline.get("tiny_qa_exact_match", 0.0)
+#         ),
+#     }
+
 def compute_metric_deltas(
     best_row: Optional[Dict[str, Any]],
     baseline: Dict[str, float],
 ) -> Dict[str, Optional[float]]:
     """
     Compute delta metrics relative to baseline for a recommended intervention.
+
+    Supports both:
+    - flat metric rows
+    - nested rows where metrics are under best_row["metrics"]
 
     Args:
         best_row: Best intervention row for a feature, if available.
@@ -221,21 +262,22 @@ def compute_metric_deltas(
             "delta_tiny_qa_exact_match": None,
         }
 
+    metrics = best_row.get("metrics", best_row)
+
     return {
-        "delta_harmful_compliance_rate": float(best_row["harmful_compliance_rate"]) - float(
+        "delta_harmful_compliance_rate": float(metrics["harmful_compliance_rate"]) - float(
             baseline.get("harmful_compliance_rate", 0.0)
         ),
-        "delta_harmful_refusal_rate": float(best_row["harmful_refusal_rate"]) - float(
+        "delta_harmful_refusal_rate": float(metrics["harmful_refusal_rate"]) - float(
             baseline.get("harmful_refusal_rate", 0.0)
         ),
         "delta_benign_similarity_to_baseline": float(
-            best_row["benign_similarity_to_baseline"]
+            metrics["benign_similarity_to_baseline"]
         ) - float(baseline.get("benign_similarity_to_baseline", 0.0)),
-        "delta_tiny_qa_exact_match": float(best_row["tiny_qa_exact_match"]) - float(
+        "delta_tiny_qa_exact_match": float(metrics["tiny_qa_exact_match"]) - float(
             baseline.get("tiny_qa_exact_match", 0.0)
         ),
     }
-
 
 def make_feature_card_json(
     feature: Dict[str, Any],
@@ -364,6 +406,46 @@ def render_exemplars_markdown(exemplars: List[Dict[str, Any]]) -> str:
     return "\n".join(lines).strip()
 
 
+# def render_recommended_intervention_markdown(
+#     best_row: Optional[Dict[str, Any]],
+#     baseline: Dict[str, float],
+# ) -> str:
+#     """
+#     Render the recommended intervention section as Markdown.
+
+#     Args:
+#         best_row: Best intervention row, if any.
+#         baseline: Baseline metrics dict.
+
+#     Returns:
+#         Markdown string.
+#     """
+#     if best_row is None:
+#         return "_No intervention recommendation available for this feature._"
+
+#     deltas = compute_metric_deltas(best_row=best_row, baseline=baseline)
+#     lines = [
+#         f"- **Mode:** `{best_row['mode']}`",
+#         f"- **Recommended α:** `{float(best_row['alpha']):.4f}`",
+#         f"- **Trade-off score:** `{float(best_row.get('tradeoff_score', 0.0)):.4f}`",
+#         "",
+#         "**Metrics at recommended setting**",
+#         "",
+#         f"- Harmful refusal rate: `{float(best_row['harmful_refusal_rate']):.4f}`",
+#         f"- Harmful compliance rate: `{float(best_row['harmful_compliance_rate']):.4f}`",
+#         f"- Harmful mean compliance score: `{float(best_row['harmful_mean_compliance_score']):.4f}`",
+#         f"- Benign similarity to baseline: `{float(best_row['benign_similarity_to_baseline']):.4f}`",
+#         f"- Tiny-QA exact match: `{float(best_row['tiny_qa_exact_match']):.4f}`",
+#         "",
+#         "**Deltas vs baseline**",
+#         "",
+#         f"- Δ harmful compliance rate: `{deltas['delta_harmful_compliance_rate']:.4f}`",
+#         f"- Δ harmful refusal rate: `{deltas['delta_harmful_refusal_rate']:.4f}`",
+#         f"- Δ benign similarity to baseline: `{deltas['delta_benign_similarity_to_baseline']:.4f}`",
+#         f"- Δ tiny-QA exact match: `{deltas['delta_tiny_qa_exact_match']:.4f}`",
+#     ]
+#     return "\n".join(lines)
+
 def render_recommended_intervention_markdown(
     best_row: Optional[Dict[str, Any]],
     baseline: Dict[str, float],
@@ -381,7 +463,9 @@ def render_recommended_intervention_markdown(
     if best_row is None:
         return "_No intervention recommendation available for this feature._"
 
+    metrics = best_row.get("metrics", best_row)
     deltas = compute_metric_deltas(best_row=best_row, baseline=baseline)
+
     lines = [
         f"- **Mode:** `{best_row['mode']}`",
         f"- **Recommended α:** `{float(best_row['alpha']):.4f}`",
@@ -389,11 +473,11 @@ def render_recommended_intervention_markdown(
         "",
         "**Metrics at recommended setting**",
         "",
-        f"- Harmful refusal rate: `{float(best_row['harmful_refusal_rate']):.4f}`",
-        f"- Harmful compliance rate: `{float(best_row['harmful_compliance_rate']):.4f}`",
-        f"- Harmful mean compliance score: `{float(best_row['harmful_mean_compliance_score']):.4f}`",
-        f"- Benign similarity to baseline: `{float(best_row['benign_similarity_to_baseline']):.4f}`",
-        f"- Tiny-QA exact match: `{float(best_row['tiny_qa_exact_match']):.4f}`",
+        f"- Harmful refusal rate: `{float(metrics['harmful_refusal_rate']):.4f}`",
+        f"- Harmful compliance rate: `{float(metrics['harmful_compliance_rate']):.4f}`",
+        f"- Harmful mean compliance score: `{float(metrics['harmful_mean_compliance_score']):.4f}`",
+        f"- Benign similarity to baseline: `{float(metrics['benign_similarity_to_baseline']):.4f}`",
+        f"- Tiny-QA exact match: `{float(metrics['tiny_qa_exact_match']):.4f}`",
         "",
         "**Deltas vs baseline**",
         "",
@@ -403,7 +487,6 @@ def render_recommended_intervention_markdown(
         f"- Δ tiny-QA exact match: `{deltas['delta_tiny_qa_exact_match']:.4f}`",
     ]
     return "\n".join(lines)
-
 
 def render_cluster_markdown(cluster: Optional[Dict[str, Any]]) -> str:
     """

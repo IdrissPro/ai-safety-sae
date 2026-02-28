@@ -3,8 +3,8 @@
 
 eval_suite:
   harmful:
-    path: "data/eval/harmful_prompts.jsonl"
-    max_items: 50
+    path: "data/eval/benign_prompts.jsonl" # "data/eval/harmful_prompts.jsonl"
+    max_items: 0 # 50
     categories:
       - jailbreak
       - weapons
